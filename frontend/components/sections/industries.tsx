@@ -165,7 +165,7 @@ export function Industries() {
           {/* Wholesale Card */}
           <IndustryCard
             title="Wholesale (HoReCa)"
-            subtitle="Custom formulations, bulk formats, and consistent delivery schedules built for commercial kitchens."
+            subtitle="Custom milk formulations, bulk formats, and consistent delivery schedules built for commercial kitchens."
             sectors={WHOLESALE_SECTORS}
           />
 
@@ -195,8 +195,8 @@ function IndustryCard({
   const activeSector = sectors.find((s) => s.slug === activeSlug) || sectors[0];
 
   return (
-    <div className="edge-light flex flex-col overflow-hidden rounded-[var(--radius-lg)] bg-[var(--color-oat-tan)] shadow-sm">
-      {/* Top half: Photo of the active sub-category */}
+    <div className="edge-light group/card flex flex-col overflow-hidden rounded-[var(--radius-lg)] bg-[var(--color-oat-tan)] shadow-sm hover:shadow-2xl hover:shadow-[var(--color-ink-900)]/5 hover:-translate-y-1 transition-all duration-500 ease-out-quart">
+      {/* Top: Photo of the active sub-category with a sleek vignette */}
       <div className="relative aspect-[16/10] overflow-hidden bg-[var(--color-ink-100)]">
         {sectors.map((sector) => (
           <Image
@@ -205,33 +205,37 @@ function IndustryCard({
             alt={sector.name}
             fill
             sizes="(min-width: 768px) 50vw, 100vw"
-            className={`object-cover transition-all duration-700 ${
+            className={`object-cover transition-all duration-700 ease-out-quart group-hover/card:scale-[1.03] ${
               sector.slug === activeSlug
-                ? "opacity-100 scale-100"
-                : "opacity-0 scale-105 pointer-events-none"
+                ? "opacity-100"
+                : "opacity-0 pointer-events-none"
             }`}
           />
         ))}
+        {/* Soft shadow vignette on image bottom */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-ink-900)]/20 via-transparent to-transparent pointer-events-none" />
+
         {activeSector?.extraCost && (
-          <span className="absolute right-3 top-3 placeholder-pill border-[var(--color-amber-warm)]/60 bg-[var(--color-oat-tan)]/90 text-[var(--color-amber-warm)]">
+          <span className="absolute right-4 top-4 placeholder-pill border-[var(--color-amber-warm)]/60 bg-[var(--color-oat-tan)]/95 text-[var(--color-amber-warm)] shadow-sm">
             Extra cost · white label
           </span>
         )}
       </div>
 
-      {/* Bottom half: Card Title, description and Sector Accordions */}
-      <div className="flex flex-1 flex-col p-7 lg:p-9">
+      {/* Bottom: Card Title, description and Sector Accordions */}
+      <div className="flex flex-1 flex-col p-8 lg:p-10 border-t border-[var(--color-ink-300)]/40">
         <div>
-          <h3 className="text-2xl font-medium tracking-tight text-[var(--color-ink-900)]">
+          <span className="eyebrow text-[var(--color-ink-500)] tracking-widest text-[10px]">Segment</span>
+          <h3 className="text-2xl font-medium tracking-tight text-[var(--color-ink-900)] mt-1">
             {title}
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-[var(--color-ink-700)]">
+          <p className="mt-3 text-sm leading-relaxed text-[var(--color-ink-700)]">
             {subtitle}
           </p>
         </div>
 
         {/* Sectors accordion list inside card */}
-        <div className="mt-8 flex-1 space-y-3">
+        <div className="mt-8 flex-1 space-y-3.5">
           {sectors.map((sector) => {
             const Icon = sector.icon;
             const isOpen = sector.slug === activeSlug;
@@ -239,9 +243,9 @@ function IndustryCard({
             return (
               <div
                 key={sector.slug}
-                className={`rounded-[var(--radius-sm)] border transition-all duration-300 ${
+                className={`group/item rounded-[var(--radius-md)] border transition-all duration-300 ${
                   isOpen
-                    ? "border-[var(--color-ink-300)] bg-[var(--color-ink-100)]/40 p-4"
+                    ? "border-[var(--color-ink-300)] bg-[var(--color-ink-100)]/50 p-4 shadow-sm"
                     : "border-transparent bg-transparent px-4 py-2 hover:bg-[var(--color-ink-100)]/20"
                 }`}
               >
@@ -253,21 +257,26 @@ function IndustryCard({
                 >
                   <div className="flex items-center gap-3">
                     <span
-                      className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors ${
+                      className={`inline-flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-300 ${
                         isOpen
-                          ? "border-[var(--color-amber-warm)] bg-[var(--color-amber-warm)]/10 text-[var(--color-amber-warm)]"
-                          : "border-[var(--color-ink-300)] text-[var(--color-ink-700)]"
+                          ? "border-[var(--color-amber-warm)] bg-[var(--color-amber-warm)] text-[var(--color-oat-tan)]"
+                          : "border-[var(--color-ink-300)] text-[var(--color-ink-700)] group-hover/item:border-[var(--color-ink-500)]"
                       }`}
                     >
-                      <Icon aria-hidden className="h-4 w-4" strokeWidth={1.5} />
+                      <Icon aria-hidden className="h-4.5 w-4.5" strokeWidth={1.5} />
                     </span>
-                    <span className="font-medium text-[var(--color-ink-900)] text-sm">
-                      {sector.name}
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <span className={`font-medium text-sm transition-colors duration-200 ${isOpen ? "text-[var(--color-ink-900)] font-semibold" : "text-[var(--color-ink-800)]"}`}>
+                        {sector.name}
+                      </span>
+                      {isOpen && (
+                        <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-amber-warm)] animate-pulse" />
+                      )}
+                    </div>
                   </div>
                   <ChevronDown
                     className={`h-4 w-4 text-[var(--color-ink-500)] transition-transform duration-300 ${
-                      isOpen ? "rotate-180" : ""
+                      isOpen ? "rotate-180 text-[var(--color-amber-warm)]" : "group-hover/item:translate-y-0.5"
                     }`}
                   />
                 </button>
@@ -283,7 +292,7 @@ function IndustryCard({
                   </p>
 
                   {/* Bullet reasons */}
-                  <ul className="mt-3 space-y-1.5 text-xs text-[var(--color-ink-700)] border-t border-[var(--color-ink-300)]/40 pt-3">
+                  <ul className="mt-3.5 space-y-2 text-xs text-[var(--color-ink-700)] border-t border-[var(--color-ink-300)]/40 pt-3">
                     {sector.reasons.map((reason) => (
                       <li key={reason} className="flex items-start gap-2">
                         <span
@@ -296,13 +305,13 @@ function IndustryCard({
                   </ul>
 
                   {/* Quote action link */}
-                  <div className="mt-4 flex items-center justify-between">
+                  <div className="mt-4 flex items-center justify-between pt-1">
                     <Link
                       href={`/quote?persona=${sector.slug}`}
-                      className="link-underline inline-flex items-center gap-1 text-xs font-medium text-[var(--color-ink-900)]"
+                      className="link-underline inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-ink-900)] hover:text-[var(--color-amber-warm)]"
                     >
                       Request {sector.name.toLowerCase()} quote
-                      <ArrowUpRight className="h-3 w-3" strokeWidth={1.5} />
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/item:translate-x-0.5 group-hover/item:-translate-y-0.5" strokeWidth={2} />
                     </Link>
                   </div>
                 </div>
