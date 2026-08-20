@@ -7,8 +7,8 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
   {
     title: "Products",
     links: [
-      { label: "Barista UHT", href: "/products/barista-uht-1l" },
-      { label: "Original Fresh", href: "/products/original-fresh-1l" },
+      { label: "Original Unsweetened", href: "/products/original-unsweetened" },
+      { label: "Coffee Blend", href: "/products/coffee" },
       { label: "All SKUs", href: "/products" },
       { label: "Spec sheets", href: "/bulk#spec-sheets" },
     ],

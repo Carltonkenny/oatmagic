@@ -13,7 +13,7 @@ export function whatsappUrl(
 
 export const DEFAULT_WHATSAPP_PHONE = "+919663251106";
 
-export const SALES_EMAIL = "sales@oatmagic.example";
+export const SALES_EMAIL = "sales@oatmagic.in";
 
 export function salesMailto(subject = "OatMagic enquiry"): string {
   return `mailto:${SALES_EMAIL}?subject=${encodeURIComponent(subject)}`;
