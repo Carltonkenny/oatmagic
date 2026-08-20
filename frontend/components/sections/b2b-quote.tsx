@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, CheckCircle2, MessageCircle } from "lucide-react";
+import { ArrowRight, CheckCircle2, MessageCircle, Loader2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { whatsappUrl, DEFAULT_WHATSAPP_PHONE } from "@/lib/whatsapp";
+import { submitQuoteAction } from "@/lib/actions/lead";
+import { homepageQuoteSchema } from "@/lib/schemas/lead";
 
 /**
  * B2B / Bulk Proposition — INVERTED deep-ink section.
@@ -93,12 +95,51 @@ export function B2bQuote() {
 }
 
 function QuoteForm({ onSubmit }: { onSubmit: () => void }) {
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setLoading(true);
+    setError(null);
+    setFieldErrors({});
+
+    const formData = new FormData(e.currentTarget);
+    const data = {
+      companyType: formData.get("companyType") as string,
+      monthlyVolume: formData.get("monthlyVolume") as string,
+      region: formData.get("region") as string,
+      email: formData.get("email") as string,
+    };
+
+    // Client-side Zod Validation
+    const validation = homepageQuoteSchema.safeParse(data);
+    if (!validation.success) {
+      const formattedErrors: Record<string, string> = {};
+      validation.error.issues.forEach((err) => {
+        if (err.path[0]) {
+          formattedErrors[err.path[0] as string] = err.message;
+        }
+      });
+      setFieldErrors(formattedErrors);
+      setLoading(false);
+      return;
+    }
+
+    const res = await submitQuoteAction(data);
+    setLoading(false);
+
+    if (res.success) {
+      onSubmit();
+    } else {
+      setError(res.error || "Failed to submit quote request.");
+    }
+  };
+
   return (
     <form
-      onSubmit={(e) => {
-        e.preventDefault();
-        onSubmit();
-      }}
+      onSubmit={handleSubmit}
       className="space-y-5"
       aria-label="Quote request form"
     >
@@ -111,8 +152,15 @@ function QuoteForm({ onSubmit }: { onSubmit: () => void }) {
         </p>
       </div>
 
-      <Field label="Company type" required>
+      {error && (
+        <div className="rounded-[var(--radius-sm)] bg-[var(--color-error)]/10 p-3 text-sm text-[var(--color-error)]" role="alert">
+          {error}
+        </div>
+      )}
+
+      <Field label="Company type" required error={fieldErrors.companyType}>
         <select
+          name="companyType"
           required
           defaultValue=""
           className="h-11 w-full rounded-[var(--radius-sm)] border border-[var(--color-ink-300)] bg-[var(--color-oat-tan)] px-3 text-[var(--color-ink-900)] focus:border-[var(--color-amber-warm)] focus:outline-none"
@@ -131,8 +179,9 @@ function QuoteForm({ onSubmit }: { onSubmit: () => void }) {
         </select>
       </Field>
 
-      <Field label="Estimated monthly volume" required>
+      <Field label="Estimated monthly volume" required error={fieldErrors.monthlyVolume}>
         <select
+          name="monthlyVolume"
           required
           defaultValue=""
           className="h-11 w-full rounded-[var(--radius-sm)] border border-[var(--color-ink-300)] bg-[var(--color-oat-tan)] px-3 text-[var(--color-ink-900)] focus:border-[var(--color-amber-warm)] focus:outline-none"
@@ -149,8 +198,9 @@ function QuoteForm({ onSubmit }: { onSubmit: () => void }) {
       </Field>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Region" required>
+        <Field label="Region" required error={fieldErrors.region}>
           <select
+            name="region"
             required
             defaultValue="India"
             className="h-11 w-full rounded-[var(--radius-sm)] border border-[var(--color-ink-300)] bg-[var(--color-oat-tan)] px-3 text-[var(--color-ink-900)] focus:border-[var(--color-amber-warm)] focus:outline-none"
@@ -163,8 +213,9 @@ function QuoteForm({ onSubmit }: { onSubmit: () => void }) {
           </select>
         </Field>
 
-        <Field label="Work email" required>
+        <Field label="Work email" required error={fieldErrors.email}>
           <input
+            name="email"
             type="email"
             required
             placeholder="you@company.com"
@@ -173,10 +224,20 @@ function QuoteForm({ onSubmit }: { onSubmit: () => void }) {
         </Field>
       </div>
 
-      <Button type="submit" size="lg" className="w-full">
-        Send quote request
-        <ArrowRight aria-hidden />
+      <Button type="submit" size="lg" className="w-full" disabled={loading}>
+        {loading ? (
+          <>
+            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            Sending...
+          </>
+        ) : (
+          <>
+            Send quote request
+            <ArrowRight aria-hidden />
+          </>
+        )}
       </Button>
+
 
       <p className="text-xs leading-relaxed text-[var(--color-ink-500)]">
         By submitting you agree to our{" "}
@@ -230,10 +291,12 @@ function SuccessPanel() {
 function Field({
   label,
   required,
+  error,
   children,
 }: {
   label: string;
   required?: boolean;
+  error?: string;
   children: React.ReactNode;
 }) {
   return (
@@ -247,6 +310,11 @@ function Field({
         ) : null}
       </span>
       {children}
+      {error && (
+        <span className="mt-1 block text-xs text-[var(--color-error)]" role="alert">
+          {error}
+        </span>
+      )}
     </label>
   );
 }

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Coffee, UtensilsCrossed, Hotel, Wine, ChefHat, Truck, Tag } from "lucide-react";
+import { ArrowUpRight, Coffee, UtensilsCrossed, Hotel, Wine, ChefHat, Truck, Tag, ShoppingBag } from "lucide-react";
 
 type Persona = {
   slug: string;
@@ -15,11 +15,11 @@ type Persona = {
   reasons: string[];
 };
 
-// All IDs verified-working on Unsplash CDN.
 const U = (id: string) =>
   `https://images.unsplash.com/photo-${id}?w=800&q=80&auto=format&fit=crop`;
 
 const PERSONAS: Persona[] = [
+  // wholesale
   {
     slug: "cafes",
     icon: Coffee,
@@ -105,6 +105,7 @@ const PERSONAS: Persona[] = [
       "Glass bottles ship better than plastic",
     ],
   },
+  // retail
   {
     slug: "distributors",
     icon: Truck,
@@ -139,9 +140,38 @@ const PERSONAS: Persona[] = [
       "Setup cost quoted separately — transparent",
     ],
   },
+  {
+    slug: "specialty-retail",
+    icon: ShoppingBag,
+    name: "Specialty Retail",
+    detail: "Gourmet stores, boutique shops, and premium retail shelves.",
+    extraCost: false,
+    photos: [
+      U("1542838132-92c53300491e"),
+      U("1607344645866-009c320c5ab8"),
+      U("1578916171728-46686eac8d58"),
+    ],
+    reasons: [
+      "Premium glass bottle shelf appeal",
+      "Appeals to health-conscious consumers",
+      "Four popular flavor SKUs at launch",
+    ],
+  },
 ];
 
 export function Industries() {
+  const [activeGroup, setActiveGroup] = useState<"wholesale" | "retail">("wholesale");
+
+  const wholesalePersonas = PERSONAS.filter((p) =>
+    ["cafes", "restaurants", "hotels", "fnbs", "cloud-kitchens"].includes(p.slug)
+  );
+
+  const retailPersonas = PERSONAS.filter((p) =>
+    ["distributors", "white-labeling", "specialty-retail"].includes(p.slug)
+  );
+
+  const displayPersonas = activeGroup === "wholesale" ? wholesalePersonas : retailPersonas;
+
   return (
     <section
       aria-labelledby="industries-headline"
@@ -155,16 +185,12 @@ export function Industries() {
               id="industries-headline"
               className="section-headline mt-4 text-[var(--color-ink-900)]"
             >
-              One supplier, seven doors in.
+              Wholesale &amp; Retail.
+              <br />
+              Eight doors in.
             </h2>
             <p className="lead mt-4 max-w-[52ch] text-[var(--color-ink-700)]">
-              We work with seven kinds of buyers across Indian foodservice and
-              trade. Every channel ships from the same single-site line — same
-              oat, same batch traceability, same cert.
-            </p>
-            <p className="mt-3 text-xs text-[var(--color-ink-500)]">
-              Hover any card to cycle through real-channel imagery and reveal
-              why OatMagic works for that buyer.
+              We work with foodservice, distributors, and retailers across the country. All channels ship from the same single-site line with full batch traceability.
             </p>
           </div>
 
@@ -177,11 +203,44 @@ export function Industries() {
           </Link>
         </div>
 
+        {/* Tab switcher */}
+        <div className="mt-12 flex justify-start">
+          <div className="relative inline-flex rounded-full bg-[var(--color-ink-100)] p-1">
+            <span
+              className="absolute bottom-1 top-1 rounded-full bg-[var(--color-oat-tan)] shadow-sm transition-all duration-300 ease-in-out"
+              style={{
+                left: activeGroup === "wholesale" ? "4px" : "calc(50% + 2px)",
+                width: "calc(50% - 6px)",
+              }}
+            />
+            <button
+              onClick={() => setActiveGroup("wholesale")}
+              className={`relative z-10 px-6 py-2 text-sm font-medium rounded-full transition-colors ${
+                activeGroup === "wholesale"
+                  ? "text-[var(--color-ink-900)]"
+                  : "text-[var(--color-ink-500)] hover:text-[var(--color-ink-700)]"
+              }`}
+            >
+              Wholesale (HoReCa)
+            </button>
+            <button
+              onClick={() => setActiveGroup("retail")}
+              className={`relative z-10 px-6 py-2 text-sm font-medium rounded-full transition-colors ${
+                activeGroup === "retail"
+                  ? "text-[var(--color-ink-900)]"
+                  : "text-[var(--color-ink-500)] hover:text-[var(--color-ink-700)]"
+              }`}
+            >
+              Retail &amp; Trade
+            </button>
+          </div>
+        </div>
+
         <ul
           role="list"
-          className="mt-16 grid gap-4 md:grid-cols-2 lg:grid-cols-3"
+          className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3 transition-opacity duration-300"
         >
-          {PERSONAS.map((p) => (
+          {displayPersonas.map((p) => (
             <PersonaCard key={p.slug} persona={p} />
           ))}
         </ul>

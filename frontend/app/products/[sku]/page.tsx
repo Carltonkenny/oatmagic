@@ -26,11 +26,11 @@ const FLAVORS: Record<string, { name: string; format: string; blurb: string }> =
     blurb:
       "Real cocoa with oat-milk smoothness. A retail hero and a HoReCa dessert-pairing SKU.",
   },
-  vanilla: {
-    name: "Vanilla",
-    format: "1 L glass · natural vanilla",
+  coffee: {
+    name: "Coffee",
+    format: "1 L glass · premium coffee blend",
     blurb:
-      "Lightly sweetened with real vanilla. Designed for retail shelves and white-label programs.",
+      "Smooth oat milk infused with single-origin coffee. Robust, creamy, and ready to pour.",
   },
 };
 

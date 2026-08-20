@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { SmoothScroll } from "@/components/layout/smooth-scroll";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -31,8 +32,10 @@ export default function RootLayout({
       <body className="min-h-screen bg-[var(--color-oat-tan)] text-[var(--color-ink-900)] antialiased">
         {/* Global cream grain — Arc/Aesop recipe (multiply, 256px tile, fixed) */}
         <div className="grain" aria-hidden />
+        <SmoothScroll />
         {children}
       </body>
     </html>
   );
 }
+

@@ -55,15 +55,15 @@ const SKUS: Sku[] = [
     ],
   },
   {
-    slug: "vanilla",
-    name: "Vanilla",
-    family: "Vanilla",
-    format: "1 L glass · natural vanilla",
+    slug: "coffee",
+    name: "Coffee",
+    family: "Coffee",
+    format: "1 L glass · premium coffee blend",
     blurb:
-      "Lightly sweetened with real vanilla. Designed for retail shelves and white-label programs.",
+      "Smooth oat milk infused with single-origin coffee. Robust, creamy, and ready to pour.",
     photos: [
-      "/images/products/vanilla-1.jpg",
-      "/images/products/vanilla-2.jpg"
+      "/images/products/coffee-1.jpg",
+      "/images/products/coffee-2.jpg"
     ],
   },
 ];
@@ -124,79 +124,60 @@ export function ProductRange() {
 }
 
 /**
- * SkuCard — multi-image hover-cycle (2 photos per flavor).
+ * SkuCard — dual-image hover-slide & continuous Ken Burns effect.
  * D2.1: removed MOQ + Lead time rows. Featured SKU gets a wider layout.
  */
 function SkuCard({ sku, featured = false }: { sku: Sku; featured?: boolean }) {
-  const [index, setIndex] = useState(0);
-  const [hovered, setHovered] = useState(false);
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
-
-  useEffect(() => {
-    if (hovered) {
-      intervalRef.current = setInterval(() => {
-        setIndex((i) => (i + 1) % sku.photos.length);
-      }, 1400);
-    }
-    return () => {
-      if (intervalRef.current) clearInterval(intervalRef.current);
-    };
-  }, [hovered, sku.photos.length]);
-
   return (
     <Link
       href={`/products/${sku.slug}`}
       className={`edge-light group relative flex h-full overflow-hidden rounded-[var(--radius-md)] bg-[var(--color-oat-tan)] transition-colors ${
         featured ? "md:flex-row" : "flex-col"
       }`}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => {
-        setHovered(false);
-        setIndex(0);
-      }}
     >
-      {/* Photo stack (2 photos per flavor, hover-cycled) */}
+      {/* Photo stack (2 photos per flavor, CSS-driven slide reveal on hover) */}
       <div
-        className={`relative overflow-hidden bg-[var(--color-ink-100)] ${
+        className={`relative overflow-hidden bg-[var(--color-ink-100)] w-full ${
           featured
             ? "aspect-[16/9] md:aspect-auto md:h-auto md:w-1/2"
             : "aspect-[4/5]"
         }`}
       >
-        {sku.photos.map((src, i) => (
+        {/* Primary Photo: Ken Burns active, slides left on hover */}
+        <div className="absolute inset-0 transition-transform duration-700 ease-[var(--ease-out-quart)] group-hover:-translate-x-full">
           <Image
-            key={src}
-            src={src}
-            alt={`${sku.name} product shot ${i + 1}`}
+            src={sku.photos[0] || ""}
+            alt={`${sku.name} primary product shot`}
             fill
             sizes={
               featured
                 ? "(min-width: 768px) 50vw, 100vw"
                 : "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
             }
-            className={`object-cover transition-opacity duration-700 ${
-              i === index ? "opacity-100" : "opacity-0"
-            }`}
-            priority={i === 0}
+            className="object-cover w-full h-full animate-[kenburns_20s_infinite_alternate]"
+            priority
           />
-        ))}
+        </div>
+
+        {/* Secondary Photo: sits right, slides in on hover */}
+        <div className="absolute inset-0 translate-x-full transition-transform duration-700 ease-[var(--ease-out-quart)] group-hover:translate-x-0">
+          <Image
+            src={sku.photos[1] || sku.photos[0] || ""}
+            alt={`${sku.name} secondary product shot`}
+            fill
+            sizes={
+              featured
+                ? "(min-width: 768px) 50vw, 100vw"
+                : "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+            }
+            className="object-cover w-full h-full group-hover:animate-[kenburns_20s_infinite_alternate]"
+          />
+        </div>
+
         <div className="absolute left-3 top-3 flex items-center gap-2">
           <span className="placeholder-pill bg-[var(--color-oat-tan)]/90">
             {sku.family}
           </span>
-        </div>
-        <div className="absolute bottom-3 left-3 flex items-center gap-1 rounded-full bg-[var(--color-oat-tan)]/80 px-2 py-1 backdrop-blur-sm">
-          {sku.photos.map((_, i) => (
-            <span
-              key={i}
-              aria-hidden
-              className={`inline-block h-1 w-4 rounded-full transition-colors ${
-                i === index
-                  ? "bg-[var(--color-amber-warm)]"
-                  : "bg-[var(--color-ink-300)]"
-              }`}
-            />
-          ))}
         </div>
       </div>
 
