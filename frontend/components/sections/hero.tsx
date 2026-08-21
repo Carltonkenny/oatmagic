@@ -91,8 +91,10 @@ export function Hero() {
             style={{ fontSize: "clamp(4rem, 2rem + 11vw, 11rem)" }}
           >
             built for{" "}
-            <span className="serif-italic">magic</span>
-            <span className="accent">.</span>
+            <span className="hero-magic">
+              <span className="serif-italic">magic</span>
+              <span className="accent">.</span>
+            </span>
           </span>
         </h1>
 
