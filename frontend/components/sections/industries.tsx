@@ -159,32 +159,21 @@ export function Industries() {
       className="border-b border-[var(--color-ink-300)]/60 bg-[var(--color-oat-tan)]"
     >
       <div className="mx-auto max-w-[1440px] px-6 py-28 lg:px-12 lg:py-40">
-        <div className="flex flex-col items-center text-center gap-6 md:flex-row md:items-end md:justify-between md:text-left">
+        <div className="flex flex-col items-center text-center gap-6 md:flex-row md:items-center md:justify-between md:text-left">
           <div className="max-w-2xl flex flex-col items-center md:items-start">
             <span className="eyebrow">Industries we serve</span>
-            <h2
-              id="industries-headline"
-              className="section-headline mt-4 text-[var(--color-ink-900)] flex flex-col"
-            >
-              <span className="inline-block overflow-hidden pb-1">
-                <span
-                  className={`inline-block transition-transform duration-[1000ms] ease-[var(--ease-out-quart)] ${
-                    revealed ? "translate-y-0" : "translate-y-[110%]"
-                  }`}
-                >
-                  Wholesale &amp; Retail.
-                </span>
-              </span>
-              <span className="inline-block overflow-hidden pb-1">
-                <span
-                  className={`inline-block transition-transform duration-[1000ms] ease-[var(--ease-out-quart)] delay-100 ${
-                    revealed ? "translate-y-0" : "translate-y-[110%]"
-                  }`}
-                >
-                  Eight doors in.
-                </span>
-              </span>
-            </h2>
+            <div className="overflow-hidden mt-4 pb-1">
+              <h2
+                id="industries-headline"
+                className={`section-headline text-[var(--color-ink-900)] transition-transform duration-[1000ms] ease-[var(--ease-out-quart)] ${
+                  revealed ? "translate-y-0" : "translate-y-full"
+                }`}
+              >
+                Wholesale &amp; Retail.
+                <br />
+                Eight doors in.
+              </h2>
+            </div>
             <p className="lead mt-4 max-w-[52ch] text-[var(--color-ink-700)]">
               We work with foodservice, distributors, and retailers across the country. All channels ship from the same single-site line with full batch traceability.
             </p>
@@ -241,20 +230,23 @@ function IndustryCard({
     <div className="edge-light group/card flex flex-col overflow-hidden rounded-[var(--radius-lg)] bg-[var(--color-oat-tan)] shadow-sm hover:shadow-2xl hover:shadow-[var(--color-ink-900)]/5 hover:-translate-y-1.5 transition-all duration-500 ease-[var(--ease-out-quart)]">
       {/* Top: Photo of the active sub-category with a sleek vignette */}
       <div className="relative aspect-[16/10] overflow-hidden bg-[var(--color-ink-100)]">
-        {sectors.map((sector) => (
-          <Image
-            key={sector.slug}
-            src={sector.photo}
-            alt={sector.name}
-            fill
-            sizes="(min-width: 768px) 50vw, 100vw"
-            className={`object-cover transition-all duration-700 ease-[var(--ease-out-quart)] ${
-              sector.slug === activeSlug
-                ? "opacity-100 scale-100"
-                : "opacity-0 scale-105 pointer-events-none"
-            }`}
-          />
-        ))}
+        {sectors.map((sector) => {
+          const isVisible = sector.slug === activeSlug || (activeSlug === "" && sector.slug === sectors[0].slug);
+          return (
+            <Image
+              key={sector.slug}
+              src={sector.photo}
+              alt={sector.name}
+              fill
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className={`object-cover transition-all duration-700 ease-[var(--ease-out-quart)] ${
+                isVisible
+                  ? "opacity-100 scale-100"
+                  : "opacity-0 scale-105 pointer-events-none"
+              }`}
+            />
+          );
+        })}
         {/* Soft shadow vignette on image bottom */}
         <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-ink-900)]/20 via-transparent to-transparent pointer-events-none" />
 
