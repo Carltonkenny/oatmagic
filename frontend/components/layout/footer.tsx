@@ -10,7 +10,6 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
       { label: "Original Unsweetened", href: "/products/original-unsweetened" },
       { label: "Coffee Blend", href: "/products/coffee" },
       { label: "All SKUs", href: "/products" },
-      { label: "Spec sheets", href: "/bulk#spec-sheets" },
     ],
   },
   {
@@ -18,16 +17,7 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
     links: [
       { label: "About", href: "/about" },
       { label: "Manufacturing", href: "/about#manufacturing" },
-      { label: "Quality &amp; certs", href: "/quality" },
       { label: "Sustainability", href: "/sustainability" },
-    ],
-  },
-  {
-    title: "Resources",
-    links: [
-      { label: "FAQ", href: "/bulk#faq" },
-      { label: "Spec sheet library", href: "/bulk#spec-sheets" },
-      { label: "Lab reports", href: "/quality" },
     ],
   },
   {
@@ -85,15 +75,6 @@ export function Footer() {
               </li>
             </ul>
 
-            <a
-              href="https://www.linkedin.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="OatMagic on LinkedIn"
-              className="mt-2 inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--color-ink-300)] bg-[var(--color-oat-tan)] text-[var(--color-ink-700)] hover:border-[var(--color-ink-700)] hover:text-[var(--color-ink-900)]"
-            >
-              <Linkedin aria-hidden className="h-4 w-4" strokeWidth={1.5} />
-            </a>
           </div>
 
           {/* Nav columns */}

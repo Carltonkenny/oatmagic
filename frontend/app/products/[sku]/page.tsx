@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -7,30 +8,34 @@ import { Button } from "@/components/ui/button";
  * /products/[sku] — single-flavor detail page.
  * D2.3: simple, brief. Per-flavor copy Suhas can flesh out.
  */
-const FLAVORS: Record<string, { name: string; format: string; blurb: string }> = {
+const FLAVORS: Record<string, { name: string; format: string; blurb: string; photo: string }> = {
   "original-unsweetened": {
     name: "Original (unsweetened)",
     format: "1 L glass · unsweetened",
     blurb:
       "Pure unsweetened oat milk. The cleanest base for baristas, purists, and HoReCa menus.",
+    photo: "/images/products/original-unsweetened-1.jpg",
   },
   badam: {
     name: "Badam",
     format: "1 L glass · lightly sweetened",
     blurb:
       "Almond-forward oat milk with a creamy body. Built for cafés, premium retail, and gifting SKUs.",
+    photo: "/images/products/badam-1.jpg",
   },
   chocolate: {
     name: "Chocolate",
     format: "1 L glass · cocoa blend",
     blurb:
       "Real cocoa with oat-milk smoothness. A retail hero and a HoReCa dessert-pairing SKU.",
+    photo: "/images/products/chocolate-1.jpg",
   },
   coffee: {
     name: "Coffee",
     format: "1 L glass · premium coffee blend",
     blurb:
       "Smooth oat milk infused with single-origin coffee. Robust, creamy, and ready to pour.",
+    photo: "/images/products/coffee-1.jpg",
   },
 };
 
@@ -46,12 +51,13 @@ export default async function ProductDetail({
       .replace(/\b\w/g, (c) => c.toUpperCase()),
     format: "1 L glass",
     blurb: "Premium oat milk crafted for performance and exceptional taste.",
+    photo: "/images/products/original-unsweetened-1.jpg",
   };
 
   return (
     <main
       id="main"
-      className="mx-auto max-w-[1280px] px-6 pb-20 pt-28 lg:px-12 lg:pt-32"
+      className="mx-auto max-w-[1440px] px-6 pb-20 pt-28 lg:px-12 lg:pt-32"
     >
       <Link
         href="/products"
@@ -61,9 +67,43 @@ export default async function ProductDetail({
         All SKUs
       </Link>
 
-      <div className="mt-10 grid gap-10 md:grid-cols-[1.1fr_1fr]">
-        <div className="aspect-[4/5] rounded-[var(--radius-md)] border border-[var(--color-ink-300)] bg-gradient-to-br from-[var(--color-oat-tan)] to-[var(--color-ink-100)] flex items-center justify-center text-[var(--color-ink-500)] text-sm font-medium">Product Image</div>
+      <div className="mt-10 grid gap-10 lg:grid-cols-[1.8fr_1fr]">
+        {/* Double Media Column: Image + Video side-by-side */}
+        <div className="grid gap-6 sm:grid-cols-2">
+          {/* Packshot Image Wrapper */}
+          <div className="group relative aspect-[4/5] overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-ink-300)] bg-[var(--color-oat-tan)] transition-all duration-500 hover:shadow-lg hover:border-[var(--color-ink-500)]">
+            <Image
+              src={flavor.photo}
+              alt={`${flavor.name} product bottle`}
+              fill
+              className="object-cover transition-transform duration-700 ease-[var(--ease-out-quart)] group-hover:scale-105"
+              sizes="(min-width: 1024px) 33vw, 50vw"
+              priority
+            />
+          </div>
 
+          {/* Cinematic Video Loop Wrapper */}
+          <div className="group relative aspect-[4/5] overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-ink-300)] bg-[var(--color-oat-tan)] transition-all duration-500 hover:shadow-lg hover:border-[var(--color-ink-500)]">
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="auto"
+              poster={flavor.photo}
+              className="h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-out-quart)] group-hover:scale-105"
+              onCanPlay={(e) => {
+                e.currentTarget.playbackRate = 1.4;
+              }}
+            >
+              <source src={`/videos/${sku}.webm`} type="video/webm" />
+              <source src={`/videos/${sku}.mp4`} type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        </div>
+
+        {/* Details Column */}
         <div className="flex flex-col justify-center">
           <span className="eyebrow">Product Details</span>
           <h1 className="display-mega mt-3 text-[var(--color-ink-900)]">
