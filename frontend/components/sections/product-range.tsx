@@ -144,7 +144,7 @@ function SkuCard({ sku, featured = false }: { sku: Sku; featured?: boolean }) {
         }`}
       >
         {/* Primary Photo: Ken Burns active, slides left on hover (crossfades on mobile) */}
-        <div className="absolute inset-0 transition-transform duration-700 ease-[var(--ease-out-quart)] group-hover:-translate-x-full mobile-fade-1 mobile-slide-override-1">
+        <div className="absolute inset-0 transition-transform duration-700 ease-[var(--ease-out-quart)] md:group-hover:-translate-x-full mobile-fade-1 mobile-slide-override-1">
           <Image
             src={sku.photos[0] || ""}
             alt={`${sku.name} primary product shot`}
@@ -159,8 +159,8 @@ function SkuCard({ sku, featured = false }: { sku: Sku; featured?: boolean }) {
           />
         </div>
 
-        {/* Secondary Photo: sits right, slides in on hover (crossfades on mobile) */}
-        <div className="absolute inset-0 translate-x-full transition-transform duration-700 ease-[var(--ease-out-quart)] group-hover:translate-x-0 mobile-fade-2 mobile-slide-override-2">
+        {/* Secondary Photo: Sits right, slides in on hover (crossfades on mobile) */}
+        <div className="absolute inset-0 md:translate-x-full transition-transform duration-700 ease-[var(--ease-out-quart)] md:group-hover:translate-x-0 mobile-fade-2 mobile-slide-override-2">
           <Image
             src={sku.photos[1] || sku.photos[0] || ""}
             alt={`${sku.name} secondary product shot`}

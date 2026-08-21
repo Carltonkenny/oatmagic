@@ -162,7 +162,7 @@ export function Industries() {
         <div className="flex flex-col items-center text-center gap-6 md:flex-row md:items-center md:justify-between md:text-left">
           <div className="max-w-2xl flex flex-col items-center md:items-start">
             <span className="eyebrow">Industries we serve</span>
-            <div className="overflow-hidden mt-4 pb-1">
+            <div className="overflow-hidden mt-4 pb-4">
               <h2
                 id="industries-headline"
                 className={`section-headline text-[var(--color-ink-900)] transition-transform duration-[1000ms] ease-[var(--ease-out-quart)] ${
