@@ -68,9 +68,9 @@ export default async function ProductDetail({
         All SKUs
       </Link>
 
-      <div className="mt-10 grid gap-10 lg:grid-cols-[1.8fr_1fr]">
+      <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-16">
         {/* Double Media Column: Image + Video side-by-side */}
-        <div className="grid gap-6 sm:grid-cols-2">
+        <div className="grid gap-6 sm:grid-cols-2 lg:col-span-7">
           {/* Packshot Image Wrapper */}
           <div className="group relative aspect-[4/5] overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-ink-300)] bg-[var(--color-oat-tan)] transition-all duration-500 hover:shadow-lg hover:border-[var(--color-ink-500)]">
             <Image
@@ -90,7 +90,7 @@ export default async function ProductDetail({
         </div>
 
         {/* Details Column */}
-        <div className="flex flex-col justify-center">
+        <div className="flex flex-col justify-center lg:col-span-5">
           <span className="eyebrow">Product Details</span>
           <h1 className="display-mega mt-3 text-[var(--color-ink-900)]">
             {flavor.name}
