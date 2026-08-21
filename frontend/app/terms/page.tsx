@@ -29,7 +29,7 @@ export default function TermsAndConditions() {
 
           <div className="mt-8 space-y-6 text-sm">
             <p>
-              Welcome to the website of **OatMagic** (oatmagic.in). By accessing this website, placing a wholesale order, or submitting a sample request, you agree to comply with and be bound by the following B2B Terms and Conditions of Supply.
+              Welcome to the website of <strong>OatMagic</strong> (oatmagic.in). By accessing this website, placing a wholesale order, or submitting a sample request, you agree to comply with and be bound by the following B2B Terms and Conditions of Supply.
             </p>
 
             <h2 className="text-lg font-semibold text-[var(--color-ink-900)] mt-8">1. B2B Supply &amp; Order Placement</h2>
@@ -38,7 +38,7 @@ export default function TermsAndConditions() {
             </p>
             <ul className="list-disc pl-5 space-y-2">
               <li><strong>Quotations:</strong> All quotes issued by our sales team are valid for 30 calendar days from the date of issue unless specified otherwise in writing.</li>
-              <li><strong>Minimum Order Quantity (MOQ):</strong> Our standard dispatch MOQ is **200 L** (equivalent to 25 cases of 1 L glass bottles) for regional HoReCa distribution, unless specialized terms have been negotiated.</li>
+              <li><strong>Minimum Order Quantity (MOQ):</strong> Our standard dispatch MOQ is <strong>200 L</strong> for regional HoReCa distribution, unless specialized terms have been negotiated.</li>
               <li><strong>Order Confirmation:</strong> An order is deemed accepted only when we issue a written Invoice/Purchase Confirmation and receive payment/credit confirmation.</li>
             </ul>
 
@@ -57,12 +57,12 @@ export default function TermsAndConditions() {
               We run a single-site manufacturing line with full batch traceability. Every incoming shipment of raw oats is checked for quality, and every production run is logged.
             </p>
             <p>
-              In the highly unlikely event of a quality deviation or safety alert, OatMagic maintains a strict **24-hour recall policy**. We will contact all affected account managers, trace inventory through batch codes, and dispatch replacement pallets within 48 hours at our cost.
+              In the highly unlikely event of a quality deviation or safety alert, OatMagic maintains a strict <strong>24-hour recall policy</strong>. We will contact all affected account managers, trace inventory through batch codes, and dispatch replacement pallets within 48 hours at our cost.
             </p>
 
             <h2 className="text-lg font-semibold text-[var(--color-ink-900)] mt-8">4. Payment &amp; Credit Policies</h2>
             <p>
-              Unless customized credit terms have been authorized by our finance department, all initial dispatches operate on a **Payment Before Dispatch (PBD)** basis. Tiered volume discounts are settled via credit notes at the end of the quarterly billing cycle.
+              Unless customized credit terms have been authorized by our finance department, all initial dispatches operate on a <strong>Payment Before Dispatch (PBD)</strong> basis. Tiered volume discounts are settled via credit notes at the end of the quarterly billing cycle.
             </p>
 
             <h2 className="text-lg font-semibold text-[var(--color-ink-900)] mt-8">5. General Liability</h2>

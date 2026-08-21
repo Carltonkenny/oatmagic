@@ -9,6 +9,8 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
     links: [
       { label: "Original Unsweetened", href: "/products/original-unsweetened" },
       { label: "Coffee Blend", href: "/products/coffee" },
+      { label: "Chocolate", href: "/products/chocolate" },
+      { label: "Badam", href: "/products/badam" },
       { label: "All SKUs", href: "/products" },
     ],
   },
@@ -87,8 +89,9 @@ export function Footer() {
                     <Link
                       href={link.href}
                       className="text-[var(--color-ink-700)] transition-colors hover:text-[var(--color-ink-900)]"
-                      dangerouslySetInnerHTML={{ __html: link.label }}
-                    />
+                    >
+                      {link.label}
+                    </Link>
                   </li>
                 ))}
               </ul>

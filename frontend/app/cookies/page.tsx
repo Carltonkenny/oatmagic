@@ -39,7 +39,7 @@ export default function CookiePolicy() {
 
             <h2 className="text-lg font-semibold text-[var(--color-ink-900)] mt-8">2. Cookie-less Analytics (Plausible)</h2>
             <p>
-              To respect visitor privacy and maximize site performance, OatMagic uses **Plausible Analytics** for tracking visitor behavior.
+              To respect visitor privacy and maximize site performance, OatMagic uses <strong>Plausible Analytics</strong> for tracking visitor behavior.
             </p>
             <ul className="list-disc pl-5 space-y-2">
               <li>Plausible is cookie-less by design. It does not set any cookies on your browser.</li>
@@ -49,7 +49,7 @@ export default function CookiePolicy() {
 
             <h2 className="text-lg font-semibold text-[var(--color-ink-900)] mt-8">3. What Cookies do we use?</h2>
             <p>
-              We only use **strictly necessary technical session markers** to run the multi-step forms on `/sample` and `/quote`.
+              We only use <strong>strictly necessary technical session markers</strong> to run the multi-step forms on `/sample` and `/quote`.
             </p>
             <ul className="list-disc pl-5 space-y-2">
               <li>These markers are temporary and deleted as soon as you close your browser or submit the form.</li>

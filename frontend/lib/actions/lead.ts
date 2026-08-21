@@ -137,8 +137,8 @@ export async function submitSampleRequestAction(formData: {
       validated.fullName,
       validated.companyName,
       validated.phone,
-      validated.city,
-      `Products to Sample: ${validated.products.join(", ")} | Use Case: ${validated.useCase} | Shipping Address: ${validated.address}`,
+      "India",
+      `Products to Sample: ${validated.products.join(", ")} | Use Case: ${validated.useCase} | City: ${validated.city} | Shipping Address: ${validated.address}`,
       "sample_page",
     ];
 

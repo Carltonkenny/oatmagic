@@ -25,7 +25,7 @@ export default function About() {
             commit to lead times, or couldn't commit to certification. We
             built a supplier that commits to all three.
           </p>
-          <p>
+          <p id="manufacturing">
             We run one manufacturing line, in one site, with one
             decision-making chain. From oat intake to finished carton, every
             batch is traceable to a single shift and a single person. When

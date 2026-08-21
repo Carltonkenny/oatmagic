@@ -29,7 +29,7 @@ export default function PrivacyPolicy() {
 
           <div className="mt-8 space-y-6 text-sm">
             <p>
-              OatMagic ("we", "our", or "us") operates the website oatmagic.in. We take your privacy seriously. This privacy policy describes how we collect, use, process, and protect your personal information in compliance with the **Digital Personal Data Protection (DPDP) Act, 2023** of India and other applicable data regulations.
+              OatMagic ("we", "our", or "us") operates the website oatmagic.in. We take your privacy seriously. This privacy policy describes how we collect, use, process, and protect your personal information in compliance with the <strong>Digital Personal Data Protection (DPDP) Act, 2023</strong> of India and other applicable data regulations.
             </p>
 
             <h2 className="text-lg font-semibold text-[var(--color-ink-900)] mt-8">1. Information We Collect</h2>
@@ -53,7 +53,7 @@ export default function PrivacyPolicy() {
               <li>Address customer support inquiries.</li>
             </ul>
             <p>
-              We do **not** use your B2B contact details for general marketing newsletters or promotional spam unless you have explicitly opted into our newsletter program.
+              We do <strong>not</strong> use your B2B contact details for general marketing newsletters or promotional spam unless you have explicitly opted into our newsletter program.
             </p>
 
             <h2 className="text-lg font-semibold text-[var(--color-ink-900)] mt-8">3. Secure Data Storage & Retention</h2>
@@ -61,7 +61,7 @@ export default function PrivacyPolicy() {
               All captured leads are safely stored on our secure PostgreSQL database infrastructure with active encryption. We retain your information only as long as necessary to fulfill the B2B transaction cycle, or as required by Indian taxation and corporate record-keeping laws.
             </p>
 
-            <h2 className="text-lg font-semibold text-[var(--color-ink-900)] mt-8">4. Your Rights under DPDPA 2023</h2>
+            <h2 className="text-lg font-semibold text-[var(--color-ink-900)] mt-8">4. Your Rights under DPDP Act, 2023</h2>
             <p>
               As a data principal under the DPDP Act 2023, you hold the following rights:
             </p>

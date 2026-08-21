@@ -3,6 +3,7 @@ import Image from "next/image";
 import { ArrowLeft } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { ProductVideo } from "@/components/ui/product-video";
 
 /**
  * /products/[sku] — single-flavor detail page.
@@ -84,22 +85,7 @@ export default async function ProductDetail({
 
           {/* Cinematic Video Loop Wrapper */}
           <div className="group relative aspect-[4/5] overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-ink-300)] bg-[var(--color-oat-tan)] transition-all duration-500 hover:shadow-lg hover:border-[var(--color-ink-500)]">
-            <video
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="auto"
-              poster={flavor.photo}
-              className="h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-out-quart)] group-hover:scale-105"
-              onCanPlay={(e) => {
-                e.currentTarget.playbackRate = 1.4;
-              }}
-            >
-              <source src={`/videos/${sku}.webm`} type="video/webm" />
-              <source src={`/videos/${sku}.mp4`} type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
+            <ProductVideo sku={sku} poster={flavor.photo} />
           </div>
         </div>
 
