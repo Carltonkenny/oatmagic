@@ -8,13 +8,14 @@ export async function submitQuoteAction(formData: {
   monthlyVolume: string;
   region: string;
   email: string;
+  consent: boolean;
 }) {
   try {
     const validated = homepageQuoteSchema.parse(formData);
 
     const query = `
-      INSERT INTO leads (email, company_type, monthly_volume, region, source)
-      VALUES ($1, $2, $3, $4, $5)
+      INSERT INTO leads (email, company_type, monthly_volume, region, source, consent)
+      VALUES ($1, $2, $3, $4, $5, $6)
       RETURNING id;
     `;
     const values = [
@@ -23,6 +24,7 @@ export async function submitQuoteAction(formData: {
       validated.monthlyVolume,
       validated.region,
       "homepage_quote",
+      validated.consent,
     ];
 
     const result = await pool.query(query, values);

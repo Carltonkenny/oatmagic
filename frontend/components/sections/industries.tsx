@@ -25,7 +25,7 @@ const WHOLESALE_SECTORS: Sector[] = [
     name: "Cafés",
     detail: "Independent cafés and specialty coffee chains.",
     extraCost: false,
-    photo: "/images/personas/client-cafes.jpg",
+    photo: "/images/personas/client-cafes.webp",
     reasons: [
       "Steams like dairy, holds microfoam",
       "Neutral sweetness, doesn't fight espresso",
@@ -38,7 +38,7 @@ const WHOLESALE_SECTORS: Sector[] = [
     name: "Restaurants",
     detail: "Full-service restaurants and QSR groups.",
     extraCost: false,
-    photo: "/images/personas/client-restaurants.jpg",
+    photo: "/images/personas/client-restaurants.webp",
     reasons: [
       "Works across sweet and savory menus",
       "Bulk packs cut kitchen prep time",
@@ -51,7 +51,7 @@ const WHOLESALE_SECTORS: Sector[] = [
     name: "Hotels",
     detail: "Hotel chains, banquets, room service, lobby cafés.",
     extraCost: false,
-    photo: "/images/personas/client-hotels.jpg",
+    photo: "/images/personas/client-hotels.webp",
     reasons: [
       "Premium glass bottles lift room-service presentation",
       "Bulk IBCs for banquets and buffets",

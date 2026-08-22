@@ -26,8 +26,8 @@ const SKUS: Sku[] = [
     blurb:
       "Pure unsweetened oat milk. The cleanest base for baristas, purists, and HoReCa menus.",
     photos: [
-      "/images/products/original-unsweetened-1.jpg",
-      "/images/products/original-unsweetened-2.jpg"
+      "/images/products/original-unsweetened-1.webp",
+      "/images/products/original-unsweetened-2.webp"
     ],
   },
   {
@@ -38,8 +38,8 @@ const SKUS: Sku[] = [
     blurb:
       "Almond-forward oat milk with a creamy body. Built for cafés, premium retail, and gifting SKUs.",
     photos: [
-      "/images/products/badam-1.jpg",
-      "/images/products/badam-2.jpg"
+      "/images/products/badam-1.webp",
+      "/images/products/badam-2.webp"
     ],
   },
   {
@@ -50,8 +50,8 @@ const SKUS: Sku[] = [
     blurb:
       "Real cocoa with oat-milk smoothness. A retail hero and a HoReCa dessert-pairing SKU.",
     photos: [
-      "/images/products/chocolate-1.jpg",
-      "/images/products/chocolate-2.jpg"
+      "/images/products/chocolate-1.webp",
+      "/images/products/chocolate-2.webp"
     ],
   },
   {
@@ -62,8 +62,8 @@ const SKUS: Sku[] = [
     blurb:
       "Smooth oat milk infused with single-origin coffee. Robust, creamy, and ready to pour.",
     photos: [
-      "/images/products/coffee-1.jpg",
-      "/images/products/coffee-2.jpg"
+      "/images/products/coffee-1.webp",
+      "/images/products/coffee-2.webp"
     ],
   },
 ];

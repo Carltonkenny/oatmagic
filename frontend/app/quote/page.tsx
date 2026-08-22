@@ -5,9 +5,6 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
 
-import { Header } from "@/components/layout/header";
-import { Footer } from "@/components/layout/footer";
-import { StickyCta } from "@/components/layout/sticky-cta";
 import { Button } from "@/components/ui/button";
 import { submitQuotePageAction } from "@/lib/actions/lead";
 import { quotePageSchema } from "@/lib/schemas/lead";
@@ -117,7 +114,6 @@ export default function QuoteRequest() {
 
   return (
     <>
-      <Header />
       <main id="main" className="mx-auto max-w-[640px] px-6 pb-20 pt-28 lg:pt-32">
         <Link
           href="/"
@@ -412,8 +408,6 @@ export default function QuoteRequest() {
           )}
         </form>
       </main>
-      <Footer />
-      <StickyCta />
     </>
   );
 }

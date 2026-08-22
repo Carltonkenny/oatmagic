@@ -1,9 +1,6 @@
 import Link from "next/link";
 import { CheckCircle2, MessageCircle, FileText, Mail, ArrowLeft } from "lucide-react";
 
-import { Header } from "@/components/layout/header";
-import { Footer } from "@/components/layout/footer";
-import { StickyCta } from "@/components/layout/sticky-cta";
 import { Button } from "@/components/ui/button";
 import { whatsappUrl, DEFAULT_WHATSAPP_PHONE } from "@/lib/whatsapp";
 
@@ -25,7 +22,6 @@ export default async function ThankYou({
 
   return (
     <>
-      <Header />
       <main id="main" className="mx-auto max-w-[640px] px-6 pb-20 pt-28 lg:pt-32">
         <div className="flex flex-col items-center text-center">
           <span className="inline-flex h-16 w-16 items-center justify-center rounded-full border border-[var(--color-success)]/30 bg-[var(--color-success)]/10 text-[var(--color-success)] animate-bounce">
@@ -125,8 +121,6 @@ export default async function ThankYou({
           </div>
         </div>
       </main>
-      <Footer />
-      <StickyCta />
     </>
   );
 }

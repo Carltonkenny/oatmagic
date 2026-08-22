@@ -15,28 +15,28 @@ const FLAVORS: Record<string, { name: string; format: string; blurb: string; pho
     format: "1 L glass · unsweetened",
     blurb:
       "Pure unsweetened oat milk. The cleanest base for baristas, purists, and HoReCa menus.",
-    photo: "/images/products/original-unsweetened-1.jpg",
+    photo: "/images/products/original-unsweetened-1.webp",
   },
   badam: {
     name: "Badam",
     format: "1 L glass · lightly sweetened",
     blurb:
       "Almond-forward oat milk with a creamy body. Built for cafés, premium retail, and gifting SKUs.",
-    photo: "/images/products/badam-1.jpg",
+    photo: "/images/products/badam-1.webp",
   },
   chocolate: {
     name: "Chocolate",
     format: "1 L glass · cocoa blend",
     blurb:
       "Real cocoa with oat-milk smoothness. A retail hero and a HoReCa dessert-pairing SKU.",
-    photo: "/images/products/chocolate-1.jpg",
+    photo: "/images/products/chocolate-1.webp",
   },
   coffee: {
     name: "Coffee",
     format: "1 L glass · premium coffee blend",
     blurb:
       "Smooth oat milk infused with single-origin coffee. Robust, creamy, and ready to pour.",
-    photo: "/images/products/coffee-1.jpg",
+    photo: "/images/products/coffee-1.webp",
   },
 };
 
@@ -52,7 +52,31 @@ export default async function ProductDetail({
       .replace(/\b\w/g, (c) => c.toUpperCase()),
     format: "1 L glass",
     blurb: "Premium oat milk crafted for performance and exceptional taste.",
-    photo: "/images/products/original-unsweetened-1.jpg",
+    photo: "/images/products/original-unsweetened-1.webp",
+  };
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: flavor.name,
+    description: flavor.blurb,
+    image: `https://oatmagic.in${flavor.photo}`,
+    brand: { "@type": "Brand", name: "OatMagic" },
+    manufacturer: { "@type": "Organization", name: "OatMagic" },
+    sku: sku.toUpperCase(),
+    category: "Beverages > Plant-based milk",
+    offers: {
+      "@type": "Offer",
+      availability: "https://schema.org/InStock",
+      priceCurrency: "INR",
+      priceSpecification: {
+        "@type": "PriceSpecification",
+        priceCurrency: "INR",
+        valueAddedTaxIncluded: false,
+        description: "Quote-only B2B pricing — request via sales.",
+      },
+      seller: { "@type": "Organization", name: "OatMagic" },
+    },
   };
 
   return (
@@ -112,6 +136,11 @@ export default async function ProductDetail({
           </div>
         </div>
       </div>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
     </main>
   );
 }

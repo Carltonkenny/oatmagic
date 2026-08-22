@@ -5,6 +5,7 @@ export const homepageQuoteSchema = z.object({
   monthlyVolume: z.string().min(1, "Monthly volume is required"),
   region: z.string().min(1, "Region is required"),
   email: z.string().email("Please enter a valid work email address"),
+  consent: z.boolean().refine((val) => val === true, "You must agree to the privacy policy."),
 });
 
 export const contactEnquirySchema = z.object({

@@ -225,6 +225,22 @@
   }
 }
 
+/* ---------- Bouncing letter animation (used by <BouncingText />) ---------- */
+@keyframes letter-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(calc(var(--bounce-amp, 4px) * -1));
+  }
+}
+
+.bouncing-letter {
+  display: inline-block;
+  animation: letter-bounce var(--bounce-dur, 2.6s) ease-in-out infinite;
+  will-change: transform;
+}
+
 /* ---------- Marquee (live brand animation, per research/06 §2.3) ---------- */
 .marquee {
   display: flex;

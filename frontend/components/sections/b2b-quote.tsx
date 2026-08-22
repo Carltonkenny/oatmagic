@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, CheckCircle2, MessageCircle, Loader2 } from "lucide-react";
 
@@ -98,6 +99,7 @@ function QuoteForm({ onSubmit }: { onSubmit: () => void }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [consent, setConsent] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -105,12 +107,19 @@ function QuoteForm({ onSubmit }: { onSubmit: () => void }) {
     setError(null);
     setFieldErrors({});
 
+    if (!consent) {
+      setFieldErrors({ consent: "You must agree to the privacy policy." });
+      setLoading(false);
+      return;
+    }
+
     const formData = new FormData(e.currentTarget);
     const data = {
       companyType: formData.get("companyType") as string,
       monthlyVolume: formData.get("monthlyVolume") as string,
       region: formData.get("region") as string,
       email: formData.get("email") as string,
+      consent,
     };
 
     // Client-side Zod Validation
@@ -224,7 +233,7 @@ function QuoteForm({ onSubmit }: { onSubmit: () => void }) {
         </Field>
       </div>
 
-      <Button type="submit" size="lg" className="w-full" disabled={loading}>
+      <Button type="submit" size="lg" className="w-full" disabled={loading || !consent}>
         {loading ? (
           <>
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -238,14 +247,27 @@ function QuoteForm({ onSubmit }: { onSubmit: () => void }) {
         )}
       </Button>
 
-
-      <p className="text-xs leading-relaxed text-[var(--color-ink-500)]">
-        By submitting you agree to our{" "}
-        <a className="underline underline-offset-2" href="/privacy">
-          privacy policy
-        </a>
-        . We&apos;ll only use this to reply to your enquiry.
-      </p>
+      <label className="flex items-start gap-3 cursor-pointer pt-2">
+        <input
+          type="checkbox"
+          name="consent"
+          required
+          checked={consent}
+          onChange={(e) => setConsent(e.target.checked)}
+          className="mt-1 h-4 w-4 shrink-0 rounded-[var(--radius-xs)] border-[var(--color-ink-300)] text-[var(--color-amber-warm)] focus:ring-[var(--color-amber-warm)]"
+          aria-describedby="consent-text"
+        />
+        <span id="consent-text" className="text-xs leading-relaxed text-[var(--color-ink-700)]">
+          I agree to OatMagic&apos;s{" "}
+          <Link href="/privacy" className="underline underline-offset-2 hover:text-[var(--color-ink-900)]">
+            privacy policy
+          </Link>
+          . I consent to my work email being securely stored under India&apos;s DPDP Act, 2023 to receive a bulk quotation reply.
+        </span>
+      </label>
+      {fieldErrors.consent && (
+        <p className="text-xs text-[var(--color-error)]" role="alert">{fieldErrors.consent}</p>
+      )}
     </form>
   );
 }
