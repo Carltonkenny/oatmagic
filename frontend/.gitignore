@@ -42,7 +42,8 @@ next-env.d.ts
 # playwright test artifacts (local-only)
 /.playwright-cli/
 /audit_screens/
-/../output/
+/../output
+output/
 
 # local utilities (regenerable)
 /convert-to-webp.js

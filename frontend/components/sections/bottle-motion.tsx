@@ -107,15 +107,20 @@ export function BottleMotion() {
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[var(--color-ink-900)]/95 via-[var(--color-ink-900)]/65 to-[var(--color-ink-900)]/15" />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[var(--color-ink-900)]/35 via-transparent to-[var(--color-ink-900)]/45" />
 
-      {/* Copy layer */}
-      <div className="relative mx-auto flex min-h-[80vh] max-w-[1440px] items-center px-6 py-24 lg:px-12 lg:py-28">
-        <div className="flex max-w-xl flex-col gap-6 rounded-2xl bg-[var(--color-ink-900)]/45 p-7 backdrop-blur-md sm:p-8 lg:p-10">
-          <span className="eyebrow text-[var(--color-amber-warm)]/90">
+      {/* Mobile-only: localized gradient behind the text area so the upper
+          half of the video stays visible while the text remains readable. */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[var(--color-ink-900)]/90 via-[var(--color-ink-900)]/40 to-transparent lg:hidden" />
+
+      {/* Copy layer — desktop unchanged; mobile: aligned to bottom, narrower
+          card, more translucent, less padding. */}
+      <div className="relative mx-auto flex min-h-[80vh] max-w-[1440px] items-end px-6 pb-12 pt-6 sm:items-center sm:px-6 sm:py-24 lg:px-12 lg:py-28">
+        <div className="flex max-w-[85%] flex-col gap-4 rounded-2xl bg-[var(--color-ink-900)]/35 p-5 backdrop-blur-md sm:max-w-xl sm:gap-6 sm:bg-[var(--color-ink-900)]/45 sm:p-8 lg:p-10">
+          <span className="eyebrow text-[var(--color-amber-warm)]/90 text-xs sm:text-sm">
             The bottle in motion
           </span>
           <h2
             id="bottle-motion-headline"
-            className="section-headline text-[var(--color-oat-tan)]"
+            className="section-headline text-[var(--color-oat-tan)] text-4xl sm:text-5xl lg:text-7xl"
           >
             One site.
             <br />
@@ -123,11 +128,11 @@ export function BottleMotion() {
             <br />
             <span className="serif-italic">One bottle.</span>
           </h2>
-          <p className="lead text-[var(--color-oat-tan)]/85">
+          <p className="lead text-[var(--color-oat-tan)]/80 text-sm sm:text-base">
             One Bangalore line. One decision-making chain. Every batch
             traceable from oat intake to the glass bottle you pour.
           </p>
-          <div className="mt-2 flex flex-wrap items-center gap-4">
+          <div className="mt-2 flex flex-wrap items-center gap-3 sm:gap-4">
             <Button asChild size="lg">
               <Link href="/quote">
                 Request a quote
