@@ -1,30 +1,55 @@
-# Dependencies
-/frontend/node_modules/
-
-# Next.js Build Output
-/frontend/.next/
-/frontend/out/
-/frontend/build/
-
-# IDE & system files
+# OS
 .DS_Store
-*.suo
-*.ntvsca
-*.ntvsce
-*.njsar
-*.tsbuildinfo
-.npm/
+Thumbs.db
+*.pem
 
-# Local env files
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
 
-# Debug logs
+# Node (workspaces: root, frontend, backend each have their own)
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# Build output (Next.js)
+/.next/
+/out/
+/build/
+/dist/
+
+# Test coverage
+/coverage
+
+# Environment files (NEVER commit secrets)
+/.env
+.env.*
+!.env.example
+
+# Logs
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
+.pnpm-debug.log*
+
+# TypeScript
+*.tsbuildinfo
+
+# Vercel
+.vercel
+
+# Local test artifacts (Playwright)
+/.playwright-cli/
+/audit_screens/
+/output/
+
+# Local utilities (regenerable, not source)
+/convert-to-webp.js

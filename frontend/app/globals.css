@@ -794,18 +794,9 @@ a:hover .shimmer-wrap::before {
   color: var(--color-amber-warm);
 }
 
-@keyframes kenburns {
-  0% {
-    transform: scale(1.03) translate(0%, 0%);
-  }
-  100% {
-    transform: scale(1.08) translate(0.5%, 0.5%);
-  }
-}
-
 /* ---------- 4 distinct Ken Burns patterns — one per product card ----------
    Each card uses a different motion direction, magnitude, and timing so
-   the 4 images never animate in sync. Durations 8-13s, all coprime. */
+   the 4 images never animate in sync. Durations 6-9s, all coprime. */
 
 /* Card 0 (Original) — zoom in + drift right */
 @keyframes kb-1 {
