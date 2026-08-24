@@ -103,9 +103,11 @@ export function BottleMotion() {
         </video>
       </div>
 
-      {/* Strong gradient overlays — left-to-right for copy, top/bottom vignette */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[var(--color-ink-900)]/95 via-[var(--color-ink-900)]/65 to-[var(--color-ink-900)]/15" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[var(--color-ink-900)]/35 via-transparent to-[var(--color-ink-900)]/45" />
+      {/* Gradient overlays — both are full-strength at lg+ (desktop centred-left card),
+      and disabled on mobile (text sits at the bottom; the bottom-2/3 mobile gradient
+      below provides all the readability the text needs). */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-transparent lg:from-[var(--color-ink-900)]/95 lg:via-[var(--color-ink-900)]/65 lg:to-[var(--color-ink-900)]/15" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-transparent lg:from-[var(--color-ink-900)]/35 lg:via-transparent lg:to-[var(--color-ink-900)]/45" />
 
       {/* Mobile-only: localized gradient behind the text area so the upper
           half of the video stays visible while the text remains readable. */}
