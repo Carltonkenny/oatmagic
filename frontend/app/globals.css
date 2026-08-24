@@ -803,24 +803,47 @@ a:hover .shimmer-wrap::before {
   }
 }
 
-/* Mobile floating brand element — bounces + rotates in the hero empty space */
-@keyframes oatmagic-float {
-  0%   { transform: translateY(0)      rotate(-3deg) scale(1); }
-  20%  { transform: translateY(-14px)  rotate(2.5deg) scale(1.04); }
-  40%  { transform: translateY(2px)    rotate(-1.5deg) scale(0.98); }
-  60%  { transform: translateY(-8px)   rotate(1.5deg) scale(1.02); }
-  80%  { transform: translateY(-3px)   rotate(-1deg) scale(1.01); }
-  100% { transform: translateY(0)      rotate(-3deg) scale(1); }
+/* ---------- 4 distinct Ken Burns patterns — one per product card ----------
+   Each card uses a different motion direction, magnitude, and timing so
+   the 4 images never animate in sync. Durations 8-13s, all coprime. */
+
+/* Card 0 (Original) — zoom in + drift right */
+@keyframes kb-1 {
+  0%   { transform: scale(1.00) translate(0%, 0%); }
+  100% { transform: scale(1.10) translate(2%, 0%); }
 }
 
+/* Card 1 (Badam) — zoom out + drift up */
+@keyframes kb-2 {
+  0%   { transform: scale(1.12) translate(0%, 0%); }
+  100% { transform: scale(1.02) translate(0%, -3%); }
+}
+
+/* Card 2 (Chocolate) — pan right + slow zoom */
+@keyframes kb-3 {
+  0%   { transform: scale(1.05) translate(0%, 0%); }
+  100% { transform: scale(1.08) translate(3%, 0%); }
+}
+
+/* Card 3 (Coffee) — diagonal drift + zoom */
+@keyframes kb-4 {
+  0%   { transform: scale(1.03) translate(0%, 0%); }
+  100% { transform: scale(1.09) translate(-2%, 2%); }
+}
+
+/* Mobile floating brand element — was bouncing. Now uses an SVG
+   liquid-distortion filter that responds to scroll velocity. Filter scale
+   is driven by a JS hook in components/sections/hero.tsx, so this CSS just
+   applies the filter to the element. Reduced-motion users get no filter. */
 .floating-brand {
-  animation: oatmagic-float 4.5s ease-in-out infinite;
-  will-change: transform;
+  will-change: transform, filter;
+  filter: url(#liquid-distort);
+  transition: filter 0.05s linear;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .floating-brand {
-    animation: none;
+    filter: none;
   }
 }
 

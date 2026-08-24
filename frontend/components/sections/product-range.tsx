@@ -124,17 +124,17 @@ export function ProductRange() {
 }
 
 /**
- * Per-card motion profile — different durations + different start delays so
- * the 4 Ken Burns animations never sync. The math is intentional:
- *   - Durations 10s, 12s, 9s, 11s — all coprime, no common multiple under 60s
- *   - Delays 0, -3s, -5s, -1.5s — all negative, all different
- * Result: each card zooms in/out on its own clock, forever out of phase.
+ * Per-card motion profile — 4 distinct keyframes (kb-1 through kb-4),
+ * each with a different direction, magnitude, duration, and start delay.
+ * No two cards ever do the same thing at the same time. Durations 6-9s,
+ * all coprime, faster than the previous 10-13s so the motion is clearly
+ * noticeable rather than subliminal.
  */
 const MOTION_PROFILES = [
-  { duration: "10s", delay: "0s" },
-  { duration: "12s", delay: "-3s" },
-  { duration: "9s",  delay: "-5s" },
-  { duration: "11s", delay: "-1.5s" },
+  { keyframe: "kb-1", duration: "7s", delay: "0s" },
+  { keyframe: "kb-2", duration: "9s", delay: "-3s" },
+  { keyframe: "kb-3", duration: "6s", delay: "-5s" },
+  { keyframe: "kb-4", duration: "8s", delay: "-1.5s" },
 ];
 
 /**
@@ -182,7 +182,7 @@ function SkuCard({
               animationDuration: MOTION_PROFILES[motionIndex % MOTION_PROFILES.length].duration,
               animationDelay: MOTION_PROFILES[motionIndex % MOTION_PROFILES.length].delay,
             }}
-            className="object-cover w-full h-full animate-[kenburns_infinite_alternate]"
+            className={`object-cover w-full h-full animate-[${MOTION_PROFILES[motionIndex % MOTION_PROFILES.length].keyframe}_infinite_alternate]`}
             priority
           />
         </div>
@@ -202,7 +202,7 @@ function SkuCard({
               animationDuration: MOTION_PROFILES[motionIndex % MOTION_PROFILES.length].duration,
               animationDelay: MOTION_PROFILES[motionIndex % MOTION_PROFILES.length].delay,
             }}
-            className="object-cover w-full h-full group-hover:animate-[kenburns_infinite_alternate]"
+            className={`object-cover w-full h-full group-hover:animate-[${MOTION_PROFILES[motionIndex % MOTION_PROFILES.length].keyframe}_infinite_alternate]`}
             priority
           />
         </div>

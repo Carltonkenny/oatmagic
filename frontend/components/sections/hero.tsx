@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { ArrowRight, ChevronDown } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -25,6 +28,54 @@ export function Hero() {
     "Hi OatMagic team — I'd like to discuss a bulk oat-milk enquiry."
   );
 
+  // Liquid-distortion driver for the floating brand element.
+  // Tracks scroll velocity and feeds it into the SVG feDisplacementMap's
+  // `scale` attribute. Slow scroll = subtle ripple. Fast scroll = dramatic
+  // distortion that settles back to clean. Respects reduced-motion.
+  const feDisplacementRef = useRef<SVGFEDisplacementMapElement | null>(null);
+  const lastScrollYRef = useRef(0);
+  const lastScrollTimeRef = useRef(0);
+  const rafRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const motionOk = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!motionOk) return;
+
+    let currentScale = 0;
+    let targetScale = 0;
+
+    const onScroll = () => {
+      const now = performance.now();
+      const dt = now - lastScrollTimeRef.current;
+      const dy = Math.abs(window.scrollY - lastScrollYRef.current);
+      const velocity = dt > 0 ? dy / dt : 0; // px / ms
+      // Map velocity (px/ms) to displacement scale (0-22)
+      targetScale = Math.min(velocity * 1.6, 22);
+      lastScrollYRef.current = window.scrollY;
+      lastScrollTimeRef.current = now;
+    };
+
+    const tick = () => {
+      // Critically-damped lerp toward target
+      currentScale += (targetScale - currentScale) * 0.18;
+      // Natural decay so distortion settles to clean after scrolling stops
+      targetScale *= 0.93;
+      if (feDisplacementRef.current) {
+        feDisplacementRef.current.setAttribute("scale", currentScale.toFixed(2));
+      }
+      rafRef.current = requestAnimationFrame(tick);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    rafRef.current = requestAnimationFrame(tick);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
+
   return (
     <section
       aria-labelledby="hero-headline"
@@ -42,19 +93,52 @@ export function Hero() {
         </div>
       </div>
 
+      {/* SVG filter definition for the liquid-distortion effect on the floating
+          brand element. feTurbulence generates noise; feDisplacementMap warps
+          the text using that noise. The `scale` attribute is driven by the
+          scroll-velocity effect above. Hidden, pointer-events: none, aria-hidden. */}
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute"
+        style={{ position: "absolute", width: 0, height: 0, overflow: "hidden" }}
+        width="0"
+        height="0"
+      >
+        <defs>
+          <filter id="liquid-distort" x="-20%" y="-20%" width="140%" height="140%">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.012 0.04"
+              numOctaves="2"
+              seed="3"
+              result="noise"
+            />
+            <feDisplacementMap
+              ref={feDisplacementRef}
+              in="SourceGraphic"
+              in2="noise"
+              scale="0"
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+          </filter>
+        </defs>
+      </svg>
+
       {/* Mobile-only: floating "OatMagic" wordmark in the empty space between
-          the nav pill and the centered hero copy. Bounces + rotates gently so it
-          feels alive without competing with the text below. Hidden on desktop
-          where the hero has plenty of space for its own typography. */}
+          the nav pill and the centered hero copy. SVG liquid-distortion filter
+          (see above) responds to scroll velocity — slow scroll = subtle ripple,
+          fast scroll = dramatic distortion that settles back to clean.
+          Hidden on desktop where the hero already has plenty of type. */}
       <div
         aria-hidden="true"
         className="floating-brand pointer-events-none absolute left-1/2 top-24 z-[5] -translate-x-1/2 select-none text-center lg:hidden"
       >
-        <span className="wordmark block text-3xl font-medium tracking-tight text-[var(--color-ink-900)]/85 sm:text-4xl">
+        <span className="wordmark block text-3xl font-medium tracking-tight text-[var(--color-ink-900)] sm:text-4xl">
           OatMagic<span className="accent">.</span>
         </span>
         <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--color-ink-500)]">
-          est. bangalore · since 2024
+          est. bangalore · since 2025
         </span>
       </div>
 

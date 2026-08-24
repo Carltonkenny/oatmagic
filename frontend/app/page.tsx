@@ -1,5 +1,6 @@
 import { Hero } from "@/components/sections/hero";
 import { ProductRange } from "@/components/sections/product-range";
+import { BangerLine } from "@/components/sections/banger-line";
 import { BottleMotion } from "@/components/sections/bottle-motion";
 import { Industries } from "@/components/sections/industries";
 import { B2bQuote } from "@/components/sections/b2b-quote";
@@ -58,6 +59,7 @@ export default function Home() {
         <Hero />
         <Separator variant="editorial" className="bg-[var(--color-oat-tan)]" />
         <ProductRange />
+        <BangerLine />
         <BottleMotion />
         <Industries />
         <B2bQuote />
