@@ -803,6 +803,27 @@ a:hover .shimmer-wrap::before {
   }
 }
 
+/* Mobile floating brand element — bounces + rotates in the hero empty space */
+@keyframes oatmagic-float {
+  0%   { transform: translateY(0)      rotate(-3deg) scale(1); }
+  20%  { transform: translateY(-14px)  rotate(2.5deg) scale(1.04); }
+  40%  { transform: translateY(2px)    rotate(-1.5deg) scale(0.98); }
+  60%  { transform: translateY(-8px)   rotate(1.5deg) scale(1.02); }
+  80%  { transform: translateY(-3px)   rotate(-1deg) scale(1.01); }
+  100% { transform: translateY(0)      rotate(-3deg) scale(1); }
+}
+
+.floating-brand {
+  animation: oatmagic-float 4.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-brand {
+    animation: none;
+  }
+}
+
 /* Mobile product image crossfade */
 @keyframes mobile-crossfade-1 {
   0%, 40% { opacity: 1; }

@@ -42,6 +42,22 @@ export function Hero() {
         </div>
       </div>
 
+      {/* Mobile-only: floating "OatMagic" wordmark in the empty space between
+          the nav pill and the centered hero copy. Bounces + rotates gently so it
+          feels alive without competing with the text below. Hidden on desktop
+          where the hero has plenty of space for its own typography. */}
+      <div
+        aria-hidden="true"
+        className="floating-brand pointer-events-none absolute left-1/2 top-24 z-[5] -translate-x-1/2 select-none text-center lg:hidden"
+      >
+        <span className="wordmark block text-3xl font-medium tracking-tight text-[var(--color-ink-900)]/85 sm:text-4xl">
+          OatMagic<span className="accent">.</span>
+        </span>
+        <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--color-ink-500)]">
+          est. bangalore · since 2024
+        </span>
+      </div>
+
       <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-center px-6 pt-12 lg:px-12 lg:pt-20">
         {/* Eyebrow — full brand line (D2: brand-led nav answer) */}
         <div className="reveal reveal-2 mt-8 flex flex-col gap-3">

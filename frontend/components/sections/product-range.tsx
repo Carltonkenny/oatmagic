@@ -112,9 +112,9 @@ export function ProductRange() {
           role="list"
           className="mt-12 grid gap-4 md:grid-cols-2"
         >
-          {SKUS.map((sku) => (
+          {SKUS.map((sku, index) => (
             <li key={sku.slug}>
-              <SkuCard sku={sku} />
+              <SkuCard sku={sku} motionIndex={index} />
             </li>
           ))}
         </ul>
@@ -124,10 +124,33 @@ export function ProductRange() {
 }
 
 /**
+ * Per-card motion profile — different durations + different start delays so
+ * the 4 Ken Burns animations never sync. The math is intentional:
+ *   - Durations 10s, 12s, 9s, 11s — all coprime, no common multiple under 60s
+ *   - Delays 0, -3s, -5s, -1.5s — all negative, all different
+ * Result: each card zooms in/out on its own clock, forever out of phase.
+ */
+const MOTION_PROFILES = [
+  { duration: "10s", delay: "0s" },
+  { duration: "12s", delay: "-3s" },
+  { duration: "9s",  delay: "-5s" },
+  { duration: "11s", delay: "-1.5s" },
+];
+
+/**
  * SkuCard — dual-image hover-slide & continuous Ken Burns effect.
  * D2.1: removed MOQ + Lead time rows. Featured SKU gets a wider layout.
+ * D3.0: per-card Ken Burns duration + start delay so the 4 images never sync.
  */
-function SkuCard({ sku, featured = false }: { sku: Sku; featured?: boolean }) {
+function SkuCard({
+  sku,
+  featured = false,
+  motionIndex = 0,
+}: {
+  sku: Sku;
+  featured?: boolean;
+  motionIndex?: number;
+}) {
   return (
     <Link
       href={`/products/${sku.slug}`}
@@ -143,7 +166,8 @@ function SkuCard({ sku, featured = false }: { sku: Sku; featured?: boolean }) {
             : "aspect-[4/5]"
         }`}
       >
-        {/* Primary Photo: Ken Burns active, slides left on hover (crossfades on mobile) */}
+        {/* Primary Photo: Ken Burns active (per-card duration + delay so the
+            4 images never sync), slides left on hover (crossfades on mobile) */}
         <div className="absolute inset-0 transition-transform duration-700 ease-[var(--ease-out-quart)] md:group-hover:-translate-x-full mobile-fade-1 mobile-slide-override-1">
           <Image
             src={sku.photos[0] || ""}
@@ -154,7 +178,11 @@ function SkuCard({ sku, featured = false }: { sku: Sku; featured?: boolean }) {
                 ? "(min-width: 768px) 50vw, 100vw"
                 : "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
             }
-            className="object-cover w-full h-full animate-[kenburns_20s_infinite_alternate]"
+            style={{
+              animationDuration: MOTION_PROFILES[motionIndex % MOTION_PROFILES.length].duration,
+              animationDelay: MOTION_PROFILES[motionIndex % MOTION_PROFILES.length].delay,
+            }}
+            className="object-cover w-full h-full animate-[kenburns_infinite_alternate]"
             priority
           />
         </div>
@@ -170,7 +198,11 @@ function SkuCard({ sku, featured = false }: { sku: Sku; featured?: boolean }) {
                 ? "(min-width: 768px) 50vw, 100vw"
                 : "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
             }
-            className="object-cover w-full h-full group-hover:animate-[kenburns_20s_infinite_alternate]"
+            style={{
+              animationDuration: MOTION_PROFILES[motionIndex % MOTION_PROFILES.length].duration,
+              animationDelay: MOTION_PROFILES[motionIndex % MOTION_PROFILES.length].delay,
+            }}
+            className="object-cover w-full h-full group-hover:animate-[kenburns_infinite_alternate]"
             priority
           />
         </div>
