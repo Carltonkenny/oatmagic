@@ -49,7 +49,7 @@ export default function SampleRequest() {
     // Validate current step fields
     if (step === 1) {
       if (selectedProducts.length === 0) {
-        setValidationErrors({ products: "Please select at least one SKU to sample." });
+        setValidationErrors({ products: "Please select at least one product to sample." });
         return;
       }
     } else if (step === 2) {
@@ -145,7 +145,7 @@ export default function SampleRequest() {
 
         {/* Step Progress Tracker */}
         <div className="mt-8 flex items-center justify-between border-b border-[var(--color-ink-300)] pb-4 text-xs font-semibold text-[var(--color-ink-500)]">
-          <span className={step >= 1 ? "text-[var(--color-amber-warm)]" : ""}>1. SKUs</span>
+          <span className={step >= 1 ? "text-[var(--color-amber-warm)]" : ""}>1. Products</span>
           <span className="h-px flex-1 bg-[var(--color-ink-300)] mx-3" />
           <span className={step >= 2 ? "text-[var(--color-amber-warm)]" : ""}>2. Profile</span>
           <span className="h-px flex-1 bg-[var(--color-ink-300)] mx-3" />

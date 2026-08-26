@@ -44,7 +44,7 @@ export default function NotFound() {
             </Button>
             <Button asChild variant="secondary" size="lg">
               <Link href="/products">
-                View our SKUs
+                View our products
               </Link>
             </Button>
           </div>

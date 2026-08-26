@@ -21,14 +21,14 @@ const FLAVORS: Record<string, { name: string; format: string; blurb: string; pho
     name: "Badam",
     format: "1 L glass · lightly sweetened",
     blurb:
-      "Almond-forward oat milk with a creamy body. Built for cafés, premium retail, and gifting SKUs.",
+      "Almond-forward oat milk with a creamy body. Built for cafés, premium retail, and gifting lines.",
     photo: "/images/products/badam-1.webp",
   },
   chocolate: {
     name: "Chocolate",
     format: "1 L glass · cocoa blend",
     blurb:
-      "Real cocoa with oat-milk smoothness. A retail hero and a HoReCa dessert-pairing SKU.",
+      "Real cocoa with oat-milk smoothness. A retail hero and a HoReCa dessert-pairing format.",
     photo: "/images/products/chocolate-1.webp",
   },
   coffee: {
@@ -79,6 +79,31 @@ export default async function ProductDetail({
     },
   };
 
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://oatmagic.in/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Products",
+        item: "https://oatmagic.in/products",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: flavor.name,
+        item: `https://oatmagic.in/products/${sku}`,
+      },
+    ],
+  };
+
   return (
     <main
       id="main"
@@ -89,7 +114,7 @@ export default async function ProductDetail({
         className="link-underline inline-flex items-center gap-1 text-sm text-[var(--color-ink-700)]"
       >
         <ArrowLeft aria-hidden className="h-4 w-4" strokeWidth={1.5} />
-        All SKUs
+        All products
       </Link>
 
       <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-16">
@@ -140,6 +165,10 @@ export default async function ProductDetail({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
       />
     </main>
   );

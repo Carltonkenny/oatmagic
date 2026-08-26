@@ -11,7 +11,7 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
       { label: "Coffee Blend", href: "/products/coffee" },
       { label: "Chocolate", href: "/products/chocolate" },
       { label: "Badam", href: "/products/badam" },
-      { label: "All SKUs", href: "/products" },
+      { label: "All products", href: "/products" },
     ],
   },
   {
@@ -31,8 +31,6 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
     ],
   },
 ];
-
-const CERTS = ["[ Cert placeholder ]", "[ Cert placeholder ]", "[ Cert placeholder ]", "[ Cert placeholder ]", "[ Cert placeholder ]"];
 
 export function Footer() {
   return (

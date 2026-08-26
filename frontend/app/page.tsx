@@ -52,6 +52,45 @@ const jsonLd = {
   ],
 };
 
+const localBusinessLd = {
+  "@context": "https://schema.org",
+  "@type": "FoodEstablishment",
+  "@id": "https://oatmagic.in/#localbusiness",
+  name: "OatMagic",
+  image: "https://oatmagic.in/icon",
+  url: "https://oatmagic.in",
+  telephone: "+91-96632-51106",
+  email: "sales@oatmagic.in",
+  description:
+    "Single-site Bangalore production line for HoReCa-grade oat milk. B2B-only. Private-label and bulk formats available.",
+  priceRange: "$$",
+  servesCuisine: ["HoReCa", "Cafés", "Restaurants", "Hotels", "Cloud kitchens", "Bakeries"],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Bangalore",
+    addressRegion: "Karnataka",
+    addressCountry: "IN",
+  },
+  areaServed: [
+    { "@type": "Country", name: "India" },
+    { "@type": "Country", name: "United Arab Emirates" },
+    { "@type": "Country", name: "United Kingdom" },
+    { "@type": "Country", name: "Singapore" },
+  ],
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      opens: "09:00",
+      closes: "19:00",
+    },
+  ],
+  parentOrganization: {
+    "@type": "Organization",
+    name: "OatMagic",
+  },
+};
+
 export default function Home() {
   return (
     <>
@@ -68,6 +107,10 @@ export default function Home() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessLd) }}
       />
     </>
   );

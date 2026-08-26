@@ -822,19 +822,91 @@ a:hover .shimmer-wrap::before {
   100% { transform: scale(1.09) translate(-2%, 2%); }
 }
 
-/* Mobile floating brand element — was bouncing. Now uses an SVG
-   liquid-distortion filter that responds to scroll velocity. Filter scale
-   is driven by a JS hook in components/sections/hero.tsx, so this CSS just
-   applies the filter to the element. Reduced-motion users get no filter. */
-.floating-brand {
-  will-change: transform, filter;
-  filter: url(#liquid-distort);
-  transition: filter 0.05s linear;
+/* ---------- Floating brand element — letter-by-letter entrance + micro-float ----------
+   Each letter of "OatMagic." has its own keyframe (5 variants) so they
+   each do something different — and its own staggered delay. The first ~10%
+   of the cycle is the drop-in entrance (opacity + translateY). The rest is
+   a subtle ambient float (translateY ±2-3px, rotate ±1°). On first paint
+   the user sees the wordmark assemble letter by letter, then it gently
+   breathes on its own. Reduced-motion users get no animation. */
+
+.floating-letter {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+@keyframes letter-life-1 {
+  0%   { opacity: 0; transform: translateY(10px) rotate(-2deg); }
+  10%  { opacity: 1; transform: translateY(0) rotate(0); }
+  25%  { transform: translateY(-2px) rotate(-1.2deg); }
+  45%  { transform: translateY(1.5px) rotate(0.8deg); }
+  65%  { transform: translateY(-1.5px) rotate(-0.6deg); }
+  85%  { transform: translateY(1px) rotate(0.5deg); }
+  100% { transform: translateY(0) rotate(0); }
+}
+
+@keyframes letter-life-2 {
+  0%   { opacity: 0; transform: translateY(10px) rotate(1.5deg); }
+  10%  { opacity: 1; transform: translateY(0) rotate(0); }
+  30%  { transform: translateY(1.8px) rotate(1deg); }
+  50%  { transform: translateY(-2.2px) rotate(-0.7deg); }
+  70%  { transform: translateY(1.2px) rotate(0.9deg); }
+  100% { transform: translateY(0) rotate(0); }
+}
+
+@keyframes letter-life-3 {
+  0%   { opacity: 0; transform: translateY(10px) rotate(-1deg); }
+  10%  { opacity: 1; transform: translateY(0) rotate(0); }
+  20%  { transform: translateY(-1.5px) rotate(0.6deg); }
+  40%  { transform: translateY(2px) rotate(-1.4deg); }
+  60%  { transform: translateY(-2px) rotate(1.2deg); }
+  80%  { transform: translateY(1.5px) rotate(-0.5deg); }
+  100% { transform: translateY(0) rotate(0); }
+}
+
+@keyframes letter-life-4 {
+  0%   { opacity: 0; transform: translateY(10px) rotate(2deg); }
+  10%  { opacity: 1; transform: translateY(0) rotate(0); }
+  25%  { transform: translateY(2px) rotate(1.5deg); }
+  45%  { transform: translateY(-1.8px) rotate(-1deg); }
+  65%  { transform: translateY(1.5px) rotate(0.7deg); }
+  85%  { transform: translateY(-1px) rotate(-0.4deg); }
+  100% { transform: translateY(0) rotate(0); }
+}
+
+@keyframes letter-life-5 {
+  0%   { opacity: 0; transform: translateY(10px) rotate(-1.5deg); }
+  10%  { opacity: 1; transform: translateY(0) rotate(0); }
+  30%  { transform: translateY(-1.8px) rotate(-0.5deg); }
+  50%  { transform: translateY(2px) rotate(1.2deg); }
+  70%  { transform: translateY(-1.2px) rotate(-0.8deg); }
+  100% { transform: translateY(0) rotate(0); }
+}
+
+.letter-life-1 { animation: letter-life-1 7.5s ease-in-out infinite; }
+.letter-life-2 { animation: letter-life-2 8.2s ease-in-out infinite; }
+.letter-life-3 { animation: letter-life-3 7.8s ease-in-out infinite; }
+.letter-life-4 { animation: letter-life-4 8.5s ease-in-out infinite; }
+.letter-life-5 { animation: letter-life-5 7.2s ease-in-out infinite; }
+
+.floating-subtitle {
+  display: inline-block;
+  opacity: 0;
+  animation: subtitle-fade 0.8s ease-out forwards;
+  animation-delay: 550ms;
+}
+
+@keyframes subtitle-fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .floating-brand {
-    filter: none;
+  .letter-life-1, .letter-life-2, .letter-life-3, .letter-life-4, .letter-life-5,
+  .floating-subtitle {
+    animation: none;
+    opacity: 1;
+    transform: none;
   }
 }
 
