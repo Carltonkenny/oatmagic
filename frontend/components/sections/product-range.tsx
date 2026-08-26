@@ -126,15 +126,17 @@ export function ProductRange() {
 /**
  * Per-card motion profile — 4 distinct keyframes (kb-1 through kb-4),
  * each with a different direction, magnitude, duration, and start delay.
- * No two cards ever do the same thing at the same time. Durations 6-9s,
- * all coprime, faster than the previous 10-13s so the motion is clearly
- * noticeable rather than subliminal.
+ * No two cards ever do the same thing at the same time. Durations 1.4-1.8s
+ * (mobile users scroll fast; the motion must complete in the time the card
+ * is in view). With `alternate` direction, the full visible cycle is 2.8-3.6s.
+ * Durations are coprime (no common multiple under 6s) so the 4 cards
+ * visibly never re-sync.
  */
 const MOTION_PROFILES = [
-  { keyframe: "kb-1", duration: "7s", delay: "0s" },
-  { keyframe: "kb-2", duration: "9s", delay: "-3s" },
-  { keyframe: "kb-3", duration: "6s", delay: "-5s" },
-  { keyframe: "kb-4", duration: "8s", delay: "-1.5s" },
+  { keyframe: "kb-1", duration: "1.6s", delay: "0s" },
+  { keyframe: "kb-2", duration: "1.4s", delay: "-0.4s" },
+  { keyframe: "kb-3", duration: "1.8s", delay: "-0.9s" },
+  { keyframe: "kb-4", duration: "1.5s", delay: "-0.2s" },
 ];
 
 /**
